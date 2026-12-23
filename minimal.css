@@ -40,9 +40,6 @@ p{line-height:1.5;letter-spacing:-.023em}
 .intro{width:100%;padding:0;max-width:none}
 .desktop-label{display:flex;align-items:center;gap:.66em;font-size:clamp(13px,1.31cqw,17px);font-weight:500;line-height:1.35;color:var(--text);margin-bottom:clamp(16px,1.72cqw,24px)}
 .desktop-label svg{width:1em;height:1em;color:var(--blue);flex:none}
-.desktop-label a{display:flex;align-items:center;gap:.65em;color:var(--link);font-weight:400;font-size:.96em}
-.desktop-label a::before{content:"";background:var(--line);width:1px;height:1em}
-.desktop-label a:hover{text-decoration:underline;text-underline-offset:.2em}
 #purpose{font-size:7.06cqw;line-height:1.025;letter-spacing:-.061em;word-spacing:.028em;font-weight:500;margin-left:-.047em}
 .full-stop{color:var(--blue)}
 .intro>p{margin-top:clamp(22px,2.25cqw,33px);max-width:27.7em;font-size:clamp(17px,1.67cqw,22px);line-height:1.46;letter-spacing:-.031em;color:var(--text);text-wrap:pretty}
