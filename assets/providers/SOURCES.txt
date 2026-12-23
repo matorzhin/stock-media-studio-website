@@ -1,0 +1,21 @@
+Basalt
+https://basalt.iamdev.me/favicon.png
+
+OpenAI, Gemini, LM Studio, OpenRouter
+Lobe Icons by LobeHub, MIT (see LICENSE.txt)
+https://github.com/lobehub/lobe-icons
+https://unpkg.com/@lobehub/icons-static-svg@latest/icons/
+
+RouterAI
+https://assets.routerai.ru/assets/common/new-logo-ecde5fe7.svg
+
+ProxyAPI
+https://proxyapi.ru/icon.svg
+
+AITUNNEL
+https://aitunnel.ru/apple-touch-icon.png
+
+VseGPT
+https://vsegpt.ru/favicon.ico
+
+Names and marks belong to their respective owners and identify compatible services.

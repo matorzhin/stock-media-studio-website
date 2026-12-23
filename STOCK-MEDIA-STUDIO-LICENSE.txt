@@ -1,0 +1,39 @@
+STOCK MEDIA STUDIO — End-user license
+License version 1.0 · 8 October 2026
+Copyright © 2026 Milan Matorzhin (milan.tools).
+
+1. Scope and ownership
+This license covers the proprietary parts of STOCK MEDIA STUDIO supplied by Milan Matorzhin, the author. The application is licensed, not sold. Rights not expressly granted remain with the author. Third-party components are governed by their own licenses as explained below. If you do not agree to these terms, do not install or use the proprietary application.
+
+2. Personal and commercial use
+If you lawfully obtain a copy from the author or an authorized distributor, you receive a non-exclusive license to install and use that version on computers you own or control, for your own personal or commercial work, including client work. You may keep backup copies. There is no fixed device limit, but this license does not grant other people independent use of your copy. There is no activation key or recurring subscription check.
+
+3. Boosty access and continued use
+During the subscriber-only period, access to downloads and new releases is provided through the author's designated paid Boosty subscription. The subscription conditions displayed on Boosty determine download eligibility. Ending a subscription does not end your right to use versions lawfully obtained while eligible. Future updates, support and additional services are not guaranteed by this license. The author may later offer public releases; no date is promised. Making a release free to download does not make its source code open source or permit redistribution of the proprietary application.
+
+4. Sharing and redistribution
+You need the author's prior permission to give an installer or application copy to another person, publish or mirror downloads, resell, rent, sublicense or bundle the proprietary application with another product. Sharing a link to the author's official download or Boosty page is allowed. Your own backups and rights expressly granted by third-party licenses or mandatory law are unaffected.
+
+5. Source code and branding
+This license does not grant access to, or a license to publish or distribute, the application's proprietary source code or modified proprietary application copies. Do not remove the author's copyright notices or present the application as your own product. It grants no rights to use the author's branding for another product. These restrictions do not limit rights under mandatory law, including applicable interoperability rights, or under third-party licenses.
+
+6. Your files and generated results
+The author claims no ownership of your images, project files, prompts or metadata through this license. You may use results in commercial work, subject to rights in the source material, model/provider terms and applicable law. This permission is not a guarantee that AI output is accurate, copyright-protected, exclusive or accepted by a stock agency. Review generated metadata and check the rights needed for your work.
+
+7. AI providers and local models
+Cloud services, API keys and local models are supplied separately and have their own terms, availability and possible fees. You are responsible for permissions to send material to your chosen provider. The application license does not include API credits or licenses to third-party models. The author does not control those services or their results.
+
+8. Alpha releases and your data
+Alpha releases may contain errors. Keep backups before important file operations. Moving and deleting files changes your files on disk; using the application does not replace a backup system. No uninterrupted operation, preservation of data in every circumstance or particular production result is promised.
+
+9. Warranties and liability
+To the extent allowed by applicable law, the application is provided as is and as available, without additional warranties, and the author is not liable for losses caused by its use or inability to use it, including lost files, revenue or business opportunities. This does not exclude liability that cannot legally be excluded, or reduce mandatory consumer rights and remedies. Where the law limits a disclaimer, that law applies.
+
+10. Duration and termination
+Permission to use a lawfully obtained version has no subscription expiry. If you materially breach this license, the author may terminate that permission by notice after giving you 30 days to remedy a breach that can be remedied. Upon valid termination, stop using and remove proprietary application copies. Your own files and metadata remain yours; third-party license rights remain in effect. Cancelling a Boosty subscription alone is not a breach.
+
+11. Third-party components
+Third-party software and assets retain their respective licenses, copyright notices and permissions. Those licenses control the relevant components if these terms conflict with them. See THIRD-PARTY-NOTICES.txt and the accompanying license files. ExifReader is licensed under MPL-2.0; its corresponding, unmodified source and build files are included with packaged releases in resources/licenses/ExifReader beside the application executable. Electron and Chromium notices are also supplied with the application. None of the restrictions above removes rights granted for these third-party components.
+
+12. Versions and contact
+This text accompanies this release. New terms for later releases do not retroactively remove the rights granted for a version already lawfully obtained. To request redistribution permission or ask about this license, contact Milan Matorzhin through the author's Telegram channel: https://t.me/milandsgn. Subscription access is offered at https://boosty.to/milandsgn.

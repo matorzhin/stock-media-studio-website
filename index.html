@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Media Studio — приложение для стокеров под Windows</title>
+  <meta name="description" content="Stock Media Studio — десктопное приложение для Windows. Отбор изображений, доска проектов и генерация метаданных для стоков с ИИ. Продлевать подписку для работы не нужно.">
+  <link rel="icon" href="assets/stock-media-studio.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="minimal.css">
+  <script src="site.js" defer></script>
+  <script src="photo-loop.js" defer></script>
+  <script src="minimal.js" defer></script>
+  <script src="assets/hero-motion.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"Stock Media Studio",
+    "author":{
+      "@type":"Person",
+      "name":"Milan Matorzhin",
+      "url":"https://t.me/milandsgn",
+      "sameAs":["https://boosty.to/milandsgn"]
+    },
+    "operatingSystem":"Windows x64",
+    "license":"STOCK-MEDIA-STUDIO-LICENSE.txt",
+    "softwareVersion":"0.9.6-alpha",
+    "applicationCategory":"MultimediaApplication",
+    "inLanguage":["ru","en"],
+    "description":"Приложение для отбора изображений, ведения проектов и подготовки метаданных для микростоков. Для скачивания программы и обновлений нужна платная подписка на Boosty. Скачанной версией можно пользоваться без ограничения по времени и без продления подписки. Ключ активации не нужен.",
+    "featureList":[
+      "Viewer — просмотр и сортировка по папкам файлов JPG/JPEG, PNG и SVG",
+      "Board — доска проектов по этапам работы",
+      "Visual Keyworder — создание и проверка метаданных, запись в файлы и экспорт CSV для Adobe Stock",
+      "В Visual Keyworder можно редактировать промпты и добавлять свои примеры, чтобы ИИ ориентировался на ваш стиль.",
+      "Генерация метаданных через Google Gemini и OpenAI или локально с помощью LM Studio и Basalt",
+      "Готовые настройки для OpenRouter, ProxyAPI, RouterAI, AITUNNEL и VseGPT, подключение других совместимых API"
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <defs>
+    <g id="settings-frame" fill="none">
+      <path fill="url(#dots)" d="M0 0H500V431H0Z"/>
+      <path stroke="#939ca9" d="M1 13V1H13M487 1H499V13M499 418V430H487M13 430H1V418"/>
+    </g>
+  </defs>
+  <symbol id="i-Telegram" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="currentColor"/>
+    <path fill="#fff" d="M5.1 11.5 17.7 6.4c.8-.3 1.3.1 1.1 1l-1.9 10c-.2.9-.7 1.1-1.5.6l-4.2-2.9c-.7-.5-.6-.9 0-1.5l4.2-4c.3-.3.1-.5-.3-.3l-6.2 4c-.5.3-1 .4-1.6.2l-2.2-.7c-1-.3-1-.9 0-1.3Z"/>
+  </symbol>
+  <!-- Lucide, см. assets/lucide-LICENSE.txt -->
+  <symbol id="i-Infinity" viewBox="0 0 24 24"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></symbol>
+  <symbol id="i-Heart" viewBox="0 0 24 24"><path d="M20.4 4.9a5.5 5.5 0 0 0-7.8 0L12 5.5l-.6-.6a5.5 5.5 0 0 0-7.8 7.8l7.7 7.6a1 1 0 0 0 1.4 0l7.7-7.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+  <symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+  <symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></symbol>
+  <symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol>
+  <symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+  <symbol id="i-Folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
+  <symbol id="i-Columns3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></symbol>
+  <symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></symbol>
+  <symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
+  <symbol id="i-Image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-PenTool" viewBox="0 0 24 24"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-Video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-Maximize2" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></symbol>
+  <symbol id="i-ZoomIn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></symbol>
+  <symbol id="i-ZoomOut" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></symbol>
+  <symbol id="i-Images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></symbol>
+  <symbol id="i-StickyNote" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"></path><path d="M15 3v5a1 1 0 0 0 1 1h5"></path></symbol>
+  <symbol id="i-ArrowRightLeft" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-MoveHorizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></symbol>
+  <symbol id="i-SquarePen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol>
+  <symbol id="i-CopyPlus" viewBox="0 0 24 24"><line x1="15" x2="15" y1="12" y2="18"/><line x1="12" x2="18" y1="15" y2="15"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <linearGradient id="boostyPaint" gradientTransform="rotate(75 .5 .5)"><stop stop-color="#ef7929"/><stop offset="1" stop-color="#f15a2c"/></linearGradient>
+  <symbol id="i-Boosty" viewBox="0 0 24 24"><path stroke="none" fill="url(#boostyPaint)" d="M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z"/></symbol>
+</svg>
+<a href="#features" class="skip">К возможностям</a>
+<header class="mast">
+  <div class="wrap bar">
+    <div class="brand product" id="headline">
+      <img class="brand-icon" src="assets/stock-media-studio.svg" alt="" width="44" height="44">
+      <img class="wordmark" src="assets/stock-media-studio-wide-wordmark.svg" alt="Stock Media Studio">
+    </div>
+    <a class="release" href="#testing"><span>Версия</span> <b>0.9.6-alpha</b></a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="purpose">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="desktop-label"><svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM8 0h7v7H8zM0 8h7v7H0zM8 8h7v7H8z"/></svg>Для ПК с Windows x64<a href="#formats">Форматы файлов</a></div>
+        <h1 id="purpose">Приложение для&nbsp;стокеров<span class="full-stop">.</span></h1>
+        <p>Подключите папку с&nbsp;проектами. Отбирайте изображения, следите за&nbsp;готовностью серий и&nbsp;создавайте метаданные с&nbsp;ИИ.</p>
+        <div class="actions">
+          <a class="button boosty" href="https://boosty.to/milandsgn" target="_blank" rel="noopener">
+            <svg class="ic ic-Boosty" aria-hidden="true"><use href="#i-Boosty"/></svg>
+            Скачать на Boosty
+          </a>
+          <!-- Когда обзор выйдет на YouTube, заменить #features на адрес ролика. -->
+          <a class="button primary" href="#features">Как это работает</a>
+        </div>
+        <div class="terms">
+          <a href="#access"><svg class="ic" aria-hidden="true"><use href="#i-Infinity"/></svg>Подписка нужна только для&nbsp;скачивания</a>
+        </div>
+      </div>
+      <figure class="proof" aria-label="Примеры изображений и ключевых слов">
+        <div class="proof-visual">
+          <svg class="proof-image" viewBox="0 0 560 410" fill="none" aria-hidden="true">
+            <defs>
+              <path id="eye" d="M864.468 253.764C864.468 253.764 568.219 223.089 398.457 393.38C228.694 563.672 253.762 864.47 253.762 864.47C253.762 864.47 544.35 878.396 714.113 708.104C883.875 537.812 864.468 253.764 864.468 253.764Z" transform="translate(280 205) rotate(12) scale(.681) translate(-559 -556)"/>
+              <clipPath id="lens"><use href="#eye"/></clipPath>
+              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".7" fill="#c8cdd4"/></pattern>
+            </defs>
+            <path fill="url(#dots)" d="M1 1H559V409H1Z"/>
+            <path stroke="#939ca9" stroke-width="1.2" d="M1 15V1H15M545 1H559V15M559 395V409H545M15 409H1V395"/>
+            <g clip-path="url(#lens)">
+              <image class="proof-pic is-active" href="assets/wave.webp" width="560" height="410" preserveAspectRatio="xMidYMid slice"/>
+              <image class="proof-pic" href="assets/orange.webp" width="560" height="410" preserveAspectRatio="xMidYMid slice"/>
+              <image class="proof-pic" href="assets/sunflower.webp" width="560" height="410" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <path stroke="#12161d" stroke-opacity=".68" d="M64 89H142L178 125M384 277L428 321H507"/>
+            <path stroke="white" d="M64 89H142L178 125M384 277L428 321H507" clip-path="url(#lens)"/>
+            <g fill="#06f" stroke="#fff" stroke-width="2"><circle cx="178" cy="125" r="5.5"/><circle cx="384" cy="277" r="5.5"/></g>
+          </svg>
+          <div class="proof-label caption-a">ocean</div>
+          <div class="proof-label caption-b">wave</div>
+        </div>
+        <figcaption class="proof-meta">
+          <span class="proof-name" aria-live="polite" aria-atomic="true">Волна.jpg</span>
+          <span class="proof-count" aria-hidden="true"><b>01</b> / 03</span>
+          <button type="button" aria-label="Предыдущее изображение" data-delta="-1"><svg class="ic" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+          <button type="button" aria-label="Следующее изображение" data-delta="1"><svg class="ic" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gallery" id="features" aria-labelledby="tools-title" aria-roledescription="Галерея">
+    <span class="gallery-anchor" id="viewer" aria-hidden="true"></span>
+    <span class="gallery-anchor" id="board" aria-hidden="true"></span>
+    <span class="gallery-anchor" id="keyworder" aria-hidden="true"></span>
+    <div class="gallery-top">
+      <h2 id="tools-title">Три инструмента в&nbsp;одной программе</h2>
+      <div class="gallery-tabs" role="group" aria-label="Выберите инструмент">
+        <button class="gallery-tab" data-tool="viewer" aria-pressed="false">
+          <img class="brand-icon" src="assets/viewer.svg" alt="">
+          <img class="wordmark" src="assets/viewer-wordmark.svg" alt="Viewer">
+          <span>Просмотр и сортировка</span>
+        </button>
+        <button class="gallery-tab" data-tool="board" aria-pressed="false">
+          <img class="brand-icon" src="assets/board.svg" alt="">
+          <img class="wordmark" src="assets/board-wordmark.svg" alt="Board">
+          <span>Этапы работы</span>
+        </button>
+        <button class="gallery-tab" data-tool="keyworder" aria-pressed="true">
+          <img class="brand-icon" src="assets/keyworder.svg" alt="">
+          <img class="wordmark" src="assets/keyworder-wordmark.svg" alt="Visual Keyworder">
+          <span>Генерация метаданных</span>
+        </button>
+      </div>
+    </div>
+    <div class="gallery-deck">
+      <button class="gallery-arrow gallery-prev" aria-label="Предыдущий экран"><svg class="ic" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+      <button class="gallery-shot" data-position="right" tabindex="-1"><img draggable="false" src="assets/screens/viewer.png" width="1440" height="900" alt="Viewer" loading="lazy" decoding="async"></button>
+      <button class="gallery-shot" data-position="left" tabindex="-1"><img draggable="false" src="assets/screens/board.png" width="1440" height="900" alt="Board" loading="lazy" decoding="async"></button>
+      <button class="gallery-shot" data-position="center"><img draggable="false" src="assets/screens/keyworder.png" width="1440" height="1024" alt="Visual Keyworder" loading="lazy" decoding="async"></button>
+      <button class="gallery-arrow gallery-next" aria-label="Следующий экран"><svg class="ic" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+    </div>
+    <span class="sr" role="status"></span>
+  </section>
+
+  <aside class="project-strip" id="project-folder" aria-label="Папка с проектами">
+    <div class="wrap">
+      <span class="series-folder" aria-hidden="true">
+        <img src="assets/orange.webp" alt="">
+        <img src="assets/wave.webp" alt="">
+      </span>
+      <p>Подключи папку с&nbsp;проектами и&nbsp;приступай к&nbsp;работе</p>
+      <a href="#start">Как подключить папку <svg class="ic" aria-hidden="true"><use href="#i-ArrowRight"/></svg></a>
+    </div>
+  </aside>
+
+  <div class="wrap tool-details" id="tool-details">
+    <article class="tool-detail" data-tool="viewer" aria-labelledby="viewer-title">
+      <h2 class="tool-brand" id="viewer-title">
+        <img class="brand-icon" src="assets/viewer.svg" alt="">
+        <img class="wordmark" src="assets/viewer-wordmark.svg" alt="Viewer">
+      </h2>
+      <div class="tool-copy">
+        <div class="tool-summary">
+          <h3>Просматривайте и&nbsp;сортируйте файлы по&nbsp;папкам</h3>
+          <p>Отберите работы для загрузки на&nbsp;сток и&nbsp;отложите те, которые ещё нужно доработать. Копируйте, вырезайте, вставляйте и&nbsp;удаляйте файлы и&nbsp;папки, как в&nbsp;Проводнике.</p>
+        </div>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-Images"/></svg><span>Просмотр растровых и&nbsp;векторных файлов</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-Folder"/></svg><span>Сортировка изображений по&nbsp;папкам с&nbsp;помощью горячих клавиш</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ArrowRightLeft"/></svg><span>Переименование и&nbsp;конвертация PNG в&nbsp;JPG</span></li>
+        </ul>
+      </div>
+      <figure class="picker tool-screens">
+        <div class="picker-tabs" role="group" aria-label="Возможности VIEWER" hidden>
+          <button type="button" aria-controls="viewer-grid" aria-pressed="true">Просмотр</button>
+          <button type="button" aria-controls="viewer-zoom" aria-pressed="false">Зум</button>
+          <button type="button" aria-controls="viewer-sort" aria-pressed="false">Сортировка</button>
+          <button type="button" aria-controls="viewer-convert" aria-pressed="false">PNG → JPG</button>
+        </div>
+        <button id="viewer-grid" type="button" data-screen="viewer-grid" aria-haspopup="dialog">
+          <svg class="tool-illustration" viewBox="34 26 432 316" role="img" aria-label="Шесть изображений в сетке VIEWER. Выбран снимок волны">
+            <g class="art-shadow">
+              <svg x="34" y="39" width="432" height="290" viewBox="16 156 1000 672">
+                <image href="assets/screens/viewer-grid.png" width="1080" height="908"/>
+              </svg>
+            </g>
+          </svg>
+          <span class="launch-caption">Увеличить сетку файлов <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+        </button>
+        <button id="viewer-zoom" type="button" data-screen="viewer-zoom" aria-haspopup="dialog">
+          <svg class="tool-illustration" viewBox="34 26 432 316" role="img" aria-label="Фрагмент снимка апельсина в масштабе 150% и кнопки управления масштабом в VIEWER">
+            <defs><image id="zoom-ui" href="assets/screens/viewer-zoom.png" width="1092" height="806"/></defs>
+            <g class="art-shadow">
+              <svg x="34" y="39" width="432" height="246" viewBox="17 213 1011 577" preserveAspectRatio="xMidYMid slice"><use href="#zoom-ui"/></svg>
+            </g>
+            <g class="art-shadow">
+              <svg x="208" y="263" width="245" height="64" viewBox="752 742 180 47" preserveAspectRatio="xMidYMid slice"><use href="#zoom-ui"/></svg>
+              <rect x="208" y="263" width="245" height="64" fill="none" stroke="#78adff" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <span class="launch-caption">Увеличить экран VIEWER <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+        </button>
+        <button id="viewer-sort" type="button" data-screen="viewer" aria-haspopup="dialog">
+          <svg class="tool-illustration" viewBox="34 26 432 316" role="img" aria-label="Просмотр снимка волны и папки для сортировки изображений">
+            <defs><image id="viewer-ui" href="assets/screens/viewer.png" width="1440" height="900"/></defs>
+            <g class="art-shadow">
+              <svg x="34" y="34" width="300" height="300" viewBox="317 213 622 622"><use href="#viewer-ui"/></svg>
+            </g>
+            <g class="art-shadow">
+              <svg x="197" y="102" width="269" height="216" viewBox="1048 213 327 263"><use href="#viewer-ui"/></svg>
+              <rect x="197" y="102" width="269" height="216" fill="none" stroke="#424242"/>
+            </g>
+          </svg>
+          <span class="launch-caption">Увеличить экран сортировки <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+        </button>
+        <button id="viewer-convert" type="button" data-screen="viewer-convert" aria-haspopup="dialog">
+          <svg class="tool-illustration" viewBox="34 26 432 316" role="img" aria-label="Переименование и конвертация трёх изображений PNG в JPG с сохранением исходников">
+            <g class="art-shadow">
+              <rect x="34" y="42" width="156" height="284" fill="#191919"/>
+              <image x="44" y="52" width="112" height="82" preserveAspectRatio="xMidYMid slice" href="assets/wave.webp"/>
+              <image x="44" y="143" width="112" height="82" preserveAspectRatio="xMidYMid slice" href="assets/orange.webp"/>
+              <image x="44" y="234" width="112" height="82" preserveAspectRatio="xMidYMid slice" href="assets/sunflower.webp"/>
+            </g>
+            <image class="art-shadow" x="146" y="26" width="320" height="316" href="assets/screens/viewer-convert.png"/>
+          </svg>
+          <span class="launch-caption">Увеличить настройки PNG → JPG <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+        </button>
+      </figure>
+    </article>
+    <article class="tool-detail" data-tool="board" aria-labelledby="board-title">
+      <h2 class="tool-brand" id="board-title">
+        <img class="brand-icon" src="assets/board.svg" alt="">
+        <img class="wordmark" src="assets/board-wordmark.svg" alt="Board">
+      </h2>
+      <div class="tool-copy">
+        <div class="tool-summary">
+          <h3>Отслеживайте этапы и&nbsp;объём работы на&nbsp;доске</h3>
+          <p>Наведите порядок в&nbsp;хаосе проектов. Каждая папка с&nbsp;серией становится карточкой, которую можно добавить на&nbsp;доску. Сразу видно, сколько серий ждут ретуши, а&nbsp;сколько уже можно загрузить на&nbsp;сток.</p>
+        </div>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-Columns3"/></svg><span>Добавляйте этапы своего рабочего процесса</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-MoveHorizontal"/></svg><span>Перемещайте карточки между этапами</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-Folder"/></svg><span>Файлы и&nbsp;папки остаются на&nbsp;диске без&nbsp;изменений</span></li>
+        </ul>
+      </div>
+      <figure class="picker">
+        <button type="button" data-screen="board" aria-haspopup="dialog">
+          <svg class="tool-illustration" viewBox="34 30.5 432 307" role="img" aria-label="Карточку «Апельсины» переносят из «Новых» в «Обработку»">
+            <defs>
+              <image id="board-ui" href="assets/screens/board.png" width="1440" height="900"/>
+              <clipPath id="board-card"><rect width="211" height="133" rx="9"/></clipPath>
+            </defs>
+            <g class="art-shadow">
+              <svg x="34" y="30.5" width="432" height="307" viewBox="17 158 614 436"><use href="#board-ui"/></svg>
+              <rect x="49" y="85" width="190" height="119" rx="8" fill="#161616" fill-opacity=".86" stroke="#90bfff" stroke-dasharray="4 4"/>
+            </g>
+            <g transform="translate(146 115) rotate(-6 105 66)" class="lifted-card">
+              <g clip-path="url(#board-card)">
+                <svg width="211" height="133" viewBox="38 235 270 170"><use href="#board-ui"/></svg>
+              </g>
+              <rect width="211" height="133" rx="9" fill="none" stroke="#74acff" stroke-width="2"/>
+            </g>
+            <path class="art-shadow" d="M303 197l10 35 6-13 14-3Z" fill="#06f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <span class="launch-caption">Увеличить экран BOARD <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+        </button>
+      </figure>
+    </article>
+  </div>
+
+  <section class="wrap keyworder-settings" id="keyworder-settings" aria-labelledby="settings-title">
+    <h2 class="settings-brand" id="settings-title">
+      <img class="brand-icon" src="assets/keyworder.svg" alt="">
+      <img class="wordmark" src="assets/keyworder-wordmark.svg" alt="VISUAL KEYWORDER">
+    </h2>
+    <div class="settings-copy">
+      <h3>Ключевалка, которая подстраивается под&nbsp;вас</h3>
+      <p>Откройте папку из&nbsp;VIEWER в&nbsp;VISUAL&nbsp;KEYWORDER. Создавайте заголовки, ключевые слова и&nbsp;описания с&nbsp;ИИ в&nbsp;облаке или на&nbsp;своём ПК.</p>
+      <ul>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-SquarePen"/></svg>
+          <p>Используйте встроенные промпты или создавайте, редактируйте и&nbsp;сохраняйте свои.</p>
+        </li>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-CopyPlus"/></svg>
+          <p>Выбирайте готовые примеры или добавляйте свои, чтобы ИИ ориентировался на&nbsp;ваш стиль.</p>
+        </li>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-StickyNote"/></svg>
+          <p>Проверяйте и&nbsp;редактируйте результат прямо в&nbsp;приложении.</p>
+        </li>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-Download"/></svg>
+          <p>Записывайте метаданные в&nbsp;файлы или скачивайте их в&nbsp;формате CSV.</p>
+        </li>
+      </ul>
+    </div>
+    <figure class="picker tool-screens">
+      <div class="picker-tabs" role="group" aria-label="Возможности VISUAL KEYWORDER" hidden>
+        <button type="button" aria-controls="keyworder-prompts" aria-pressed="true">Промпты</button>
+        <button type="button" aria-controls="keyworder-editor" aria-pressed="false">Редактор</button>
+        <button type="button" aria-controls="keyworder-write" aria-pressed="false">Запись в файлы</button>
+      </div>
+      <button id="keyworder-prompts" type="button" data-screen="prompt-and-examples" aria-haspopup="dialog">
+        <span class="picker-preview">
+          <svg aria-hidden="true" viewBox="0 0 500 431"><use href="#settings-frame"/></svg>
+          <img src="assets/screens/prompt-and-examples.png" loading="lazy" decoding="async" width="1400" height="1176" alt="Окно Visual Keyworder с отдельным выбором промпта и набора примеров">
+        </span>
+        <span class="launch-caption">Увеличить окно «Промпт и примеры» <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+      </button>
+      <button id="keyworder-editor" type="button" data-screen="keyworder-editor" aria-haspopup="dialog">
+        <svg class="tool-illustration" viewBox="0 0 500 431" role="img" aria-label="Редактор ключевых слов, заголовка и описания для снимка волны">
+          <use href="#settings-frame"/>
+          <g class="art-shadow">
+            <rect x="34" y="49" width="234" height="234" fill="#191919"/>
+            <image x="43" y="58" width="216" height="216" href="assets/wave.webp"/>
+          </g>
+          <g class="art-shadow">
+            <svg x="205" y="61" width="261" height="343" viewBox="0 0 860 1130">
+              <image href="assets/screens/keyworder-editor.png" width="860" height="1428"/>
+            </svg>
+          </g>
+        </svg>
+        <span class="launch-caption">Увеличить редактор метаданных <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+      </button>
+      <button id="keyworder-write" type="button" data-screen="keyworder-write" aria-haspopup="dialog">
+        <svg class="tool-illustration" viewBox="0 0 500 431" role="img" aria-label="Три изображения с готовыми метаданными и кнопка «Записать в файлы» в VISUAL KEYWORDER">
+          <use href="#settings-frame"/>
+          <defs>
+            <image id="write-ui" href="assets/screens/keyworder-write.png" width="800" height="335"/>
+            <clipPath id="write-action"><rect x="244" y="275" width="192" height="56" rx="16"/></clipPath>
+          </defs>
+          <g class="art-shadow">
+            <svg x="34" y="105" width="432" height="144" viewBox="0 0 800 267"><use href="#write-ui"/></svg>
+          </g>
+          <g class="art-shadow">
+            <svg x="106" y="238" width="288" height="84" viewBox="244 275 192 56"><use href="#write-ui" clip-path="url(#write-action)"/></svg>
+          </g>
+        </svg>
+        <span class="launch-caption">Увеличить панель записи <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+      </button>
+    </figure>
+    <div class="providers" id="providers" role="group" aria-label="Генерация метаданных с помощью ИИ">
+      <div class="providers-cloud">
+        <h3 aria-describedby="api-note">В облаке по&nbsp;API-ключу<sup aria-hidden="true">*</sup></h3>
+        <div class="provider-row">
+          <ul class="providers-primary" aria-label="Облачные сервисы">
+            <li><img src="assets/providers/openai.svg" alt=""><img class="provider-name" src="assets/providers/openai-text.svg" alt="OpenAI"></li>
+            <li><img src="assets/providers/gemini-color.svg" alt=""><img class="provider-name" src="assets/providers/gemini-text.svg" alt="Google Gemini"></li>
+          </ul>
+          <div class="providers-extra">
+            <div class="providers-viewport">
+              <div class="providers-track">
+                <ul class="providers-list" id="service-list" aria-label="Другие сервисы через API">
+                  <li><img src="assets/providers/openrouter.svg" alt=""><img class="provider-name" src="assets/providers/openrouter-text.svg" alt="OpenRouter"></li>
+                  <li><img class="routerai" src="assets/providers/routerai-full.svg" alt="RouterAI"></li>
+                  <li><img class="proxyapi" src="assets/providers/proxyapi.svg" alt="">ProxyAPI</li>
+                  <li><img class="aitunnel" src="assets/providers/aitunnel.png" alt="">AITUNNEL</li>
+                  <li><img class="vsegpt" src="assets/providers/vsegpt.ico" alt="">VseGPT</li>
+                </ul>
+              </div>
+            </div>
+            <button class="providers-toggle" type="button" aria-controls="service-list" aria-label="Приостановить прокрутку логотипов" hidden>
+              <svg class="ic ic-Pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+              <svg class="ic ic-Play" aria-hidden="true"><use href="#i-Play"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="providers-note" id="api-note"><span aria-hidden="true">*</span> Запросы не&nbsp;входят в&nbsp;подписку на&nbsp;Boosty. Стоимость зависит от&nbsp;сервиса. Может&nbsp;потребоваться&nbsp;VPN.</p>
+      </div>
+      <div class="providers-local">
+        <h3 aria-describedby="local-note">Локально на&nbsp;вашем ПК<sup aria-hidden="true">*</sup></h3>
+        <ul class="provider-row providers-primary" aria-label="Локальные приложения">
+          <li><img src="assets/providers/lmstudio.svg" alt=""><img class="provider-name" src="assets/providers/lmstudio-text.svg" alt="LM Studio"></li>
+          <li class="basalt"><img src="assets/providers/basalt.png" alt="">Basalt</li>
+        </ul>
+        <p class="providers-note" id="local-note"><span aria-hidden="true">*</span> Нужны достаточно мощный компьютер и&nbsp;модель с&nbsp;поддержкой изображений.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="formats" id="formats" aria-labelledby="format-title">
+    <div class="wrap format-layout">
+      <div class="format-copy">
+        <h2 id="format-title">Поддерживаемые форматы</h2>
+        <p class="build">Для текущей версии <span>0.9.6-alpha</span> <span>Windows x64</span></p>
+      </div>
+      <div class="file-support">
+        <p>Для растровых и&nbsp;векторных изображений доступны просмотр, сортировка по&nbsp;папкам и&nbsp;генерация метаданных с&nbsp;ИИ.</p>
+        <dl>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-Image"/></svg>Растровые</dt><dd>JPG/JPEG, PNG</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-PenTool"/></svg>Векторные</dt><dd>SVG</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-Video"/></svg>Видео</dt><dd class="format-soon">Скоро</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="testing" id="testing" aria-labelledby="testing-title">
+    <div class="wrap testing-note">
+      <div>
+        <h2 id="testing-title">Приложение на&nbsp;стадии активного тестирования</h2>
+        <p>Впереди много новых возможностей. Интерфейс и&nbsp;функции будут меняться.</p>
+        <p>Если вы заметили ошибку или у&nbsp;вас есть идеи и&nbsp;пожелания по&nbsp;работе приложения, не&nbsp;стесняйтесь написать мне в&nbsp;чат. Многие просьбы учитываю уже в&nbsp;следующем обновлении.</p>
+      </div>
+      <a class="text-link" href="https://t.me/milan4at" target="_blank" rel="noopener">
+        <svg class="telegram-icon" aria-hidden="true"><use href="#i-Telegram"/></svg>
+        Обсудить в&nbsp;чате Telegram
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap getting" id="start" aria-labelledby="start-title">
+    <div>
+      <h2 id="start-title">С чего начать?</h2>
+      <ol class="guide-list">
+        <li>
+          <h3>Скачайте EXE и&nbsp;запустите</h3>
+          <p>Установка не&nbsp;требуется.</p>
+          <a class="boosty" href="https://boosty.to/milandsgn" target="_blank" rel="noopener">
+            <svg class="ic ic-Boosty" aria-hidden="true"><use href="#i-Boosty"/></svg>
+            Скачать на Boosty
+          </a>
+        </li>
+        <li>
+          <h3>Подключите папку</h3>
+          <p>Выберите общую папку с&nbsp;проектами, например <b>C:/STOCK</b>, и&nbsp;дождитесь обработки.</p>
+          <button class="folder-help" type="button" data-screen="start-folder" aria-haspopup="dialog">
+            Какую папку выбрать? <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg>
+          </button>
+        </li>
+        <li>
+          <h3>Готово!</h3>
+          <p>Каждая подпапка станет отдельным проектом. Теперь можно параллельно пользоваться файловым менеджером VIEWER, доской BOARD и&nbsp;ключевалкой VISUAL&nbsp;KEYWORDER.</p>
+        </li>
+      </ol>
+    </div>
+    <figure class="picker onboarding">
+      <button type="button" data-screen="onboarding" aria-haspopup="dialog">
+        <img class="launch-screen" src="assets/screens/onboarding.png" width="1912" height="1200" loading="lazy" decoding="async" alt="Первый запуск Stock Media Studio с кнопкой «Выбрать папку с проектами» и примером папки STOCK">
+        <span class="launch-caption">Первый запуск приложения <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg></span>
+      </button>
+    </figure>
+  </section>
+
+  <section class="demo-mode" id="demo-mode" aria-labelledby="demo-mode-title">
+    <div class="demo-copy">
+      <h2 id="demo-mode-title">Нет файлов под&nbsp;рукой? <span>Попробуйте деморежим.</span></h2>
+      <p>Посмотрите примеры проектов во&nbsp;Viewer. В&nbsp;Board попробуйте перетащить карточку с&nbsp;одного этапа на&nbsp;другой.</p>
+      <p>Запустите Stock Media Studio и&nbsp;нажмите «Попробовать деморежим» внизу стартового экрана.</p>
+      <p class="start-note">При выходе правки сбрасываются. Генерация метаданных, запись в&nbsp;файлы и&nbsp;экспорт CSV отключены.</p>
+    </div>
+    <div class="demo-visual">
+      <button type="button" class="demo-launch" data-screen="demo-viewer" aria-haspopup="dialog">
+        <img class="launch-screen" src="assets/screens/demo-viewer.png" width="1800" height="1200" loading="lazy" alt="">
+        <span class="launch-caption">Увеличить экран деморежима
+          <svg class="ic" aria-hidden="true"><use href="#i-Maximize2"/></svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="wrap author" id="author" aria-labelledby="author-title">
+    <div class="author-copy">
+      <h2 id="author-title">Об авторе<span class="full-stop">.</span></h2>
+      <div class="author-story">
+        <p>Привет, меня зовут Милан. Я делаю <span class="inline-wordmark">STOCK MEDIA STUDIO</span> в&nbsp;первую очередь для себя и&nbsp;узкого круга коллег. Мне не&nbsp;хватало возможностей других программ, поэтому я&nbsp;сделал свою. Разрабатываю это приложение в&nbsp;свободное время.</p>
+      </div>
+      <div class="author-links">
+        <img class="author-wordmark" src="assets/milan-tools-wordmark.svg" width="188" height="14" alt="milan.tools">
+        <a class="text-link" href="https://t.me/milandsgn" target="_blank" rel="noopener">
+          <svg class="telegram-icon" aria-hidden="true"><use href="#i-Telegram"/></svg>
+          Мой канал в Telegram
+        </a>
+        <a class="text-link" href="https://t.me/milan4at" target="_blank" rel="noopener">
+          <svg class="telegram-icon" aria-hidden="true"><use href="#i-Telegram"/></svg>
+          Чат канала
+        </a>
+      </div>
+    </div>
+    <div class="mascot-stage">
+      <button class="author-mascot" type="button" aria-label="Что скажет котик?" aria-expanded="false" aria-controls="mascot-thanks">
+        <img src="assets/cat-joy.webp" width="1122" height="1402" loading="lazy" draggable="false" alt="">
+      </button>
+      <span class="mascot-thanks" id="mascot-thanks" role="status" aria-hidden="true">
+        Спасибо за&nbsp;поддержку <svg class="ic" aria-hidden="true"><use href="#i-Heart"/></svg>
+      </span>
+    </div>
+  </section>
+
+  <div class="access-band">
+    <section class="wrap access" id="access" aria-labelledby="access-title">
+      <div class="access-lead">
+        <div class="photo-loop">
+          <svg viewBox="0 0 560 328" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="loop-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="7" cy="7" r=".8" fill="#465362"/>
+              </pattern>
+              <path id="loop-curve" pathLength="100" d="M143 64 C191 64 226 95 280 164 C330 228 369 264 417 264 A100 100 0 0 0 417 64 C369 64 334 95 280 164 C230 228 191 264 143 264 A100 100 0 0 1 143 64Z"/>
+              <mask id="loop-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="328">
+                <use href="#loop-curve" stroke="white" stroke-width="62"/>
+                <path stroke="black" stroke-width="78" d="M211 96C233 114 251 130 280 164C307 196 328 220 351 234"/>
+                <path stroke="white" stroke-width="62" d="M143 64C191 64 226 95 280 164C330 228 369 264 417 264"/>
+              </mask>
+              <mask id="loop-transition" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="328">
+                <use href="#loop-curve" class="loop-sweep" stroke="white" stroke-width="70" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+              </mask>
+            </defs>
+            <path fill="url(#loop-dots)" d="M1 1H559V327H1Z"/>
+            <path stroke="#96a0ac" stroke-width="1.4" d="M1 18V1H18M542 1H559V18M559 310V327H542M18 327H1V310"/>
+            <!-- Фотографии бесконечности. Меняйте href и порядок строк, добавляйте или убирайте строки image. -->
+            <g id="infinity-photos" mask="url(#loop-shape)">
+              <image href="assets/wave.webp" width="560" height="328" preserveAspectRatio="xMidYMid slice"/>
+              <image href="assets/orange.webp" width="560" height="328" preserveAspectRatio="xMidYMid slice"/>
+              <image href="assets/sunflower.webp" width="560" height="328" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+          </svg>
+          <button class="loop-toggle" type="button" aria-label="Приостановить смену фотографий" hidden>
+            <svg class="ic pause-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+            <svg class="ic play-mark" aria-hidden="true"><use href="#i-Play"/></svg>
+          </button>
+        </div>
+        <div class="access-copy">
+          <h2 id="access-title">Подписка закончится. <span>Программа останется.</span></h2>
+          <p>Скачанная версия доступна вам навсегда. Без&nbsp;ключей активации, ежемесячной оплаты и&nbsp;прочей ерунды.</p>
+          <div class="access-actions">
+            <a class="button boosty" href="https://boosty.to/milandsgn" target="_blank" rel="noopener">
+              <svg class="ic ic-Boosty" aria-hidden="true"><use href="#i-Boosty"/></svg>
+              Скачать на Boosty
+            </a>
+            <a class="license-link" href="terms.html">Условия использования <svg class="ic" aria-hidden="true"><use href="#i-ArrowRight"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <ul class="access-steps">
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-Download"/></svg>
+          <div>
+            <h3>Достаточно одного месяца</h3>
+            <p>Оформите платную подписку на&nbsp;Boosty и&nbsp;скачайте портативную версию. Сохраните файл, чтобы запускать программу и&nbsp;после отмены подписки.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-RefreshCw"/></svg>
+          <div>
+            <h3>Обновляйтесь по&nbsp;желанию</h3>
+            <p>Когда выйдет нужное вам обновление, можно подписаться и&nbsp;скачать новую версию.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href="#i-Heart"/></svg>
+          <div>
+            <h3>Поддержка разработки</h3>
+            <p>Но ваша поддержка помогает уделять разработке больше времени. А&nbsp;ещё для спонсоров я&nbsp;периодически добавляю другой эксклюзивный контент.
+              <span class="support-count"><a class="support-link" href="https://boosty.to/milandsgn" target="_blank" rel="noopener">Уже <strong><svg class="support-heart" fill="url(#boostyPaint)" aria-hidden="true"><use href="#i-Heart"/></svg>&nbsp;42&nbsp;человека</strong> поддерживают рублём на&nbsp;Boosty</a>.</span>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Вопросы <br>и ответы</h2>
+    <div class="qa">
+      <details>
+        <summary><span>Где скачать <span class="inline-wordmark">STOCK MEDIA STUDIO</span>?</span> <svg class="ic ic-Plus" aria-hidden="true"><use href="#i-Plus"/></svg></summary>
+        <p>На <a href="https://boosty.to/milandsgn" target="_blank" rel="noopener">странице Милана на Boosty</a> выберите платную подписку с доступом к Stock Media Studio. В публикации с нужной версией скачайте файл для Windows x64 и запустите его. Установка не нужна.</p>
+      </details>
+      <details>
+        <summary>Можно ли запускать программу после отмены подписки? <svg class="ic ic-Plus" aria-hidden="true"><use href="#i-Plus"/></svg></summary>
+        <p>Да. Запустите сохранённый файл. Программа не проверяет подписку при запуске. Если файл потеряется, для повторного скачивания из закрытой публикации на Boosty понадобится действующая подписка.</p>
+      </details>
+      <details>
+        <summary>Нужно ли отдельно платить за ИИ? <svg class="ic ic-Plus" aria-hidden="true"><use href="#i-Plus"/></svg></summary>
+        <p>Для облачной генерации нужен API-ключ выбранного сервиса. Расходы на запросы зависят от его тарифа и не входят в подписку на Boosty. Можно запустить локальную модель с поддержкой изображений через LM&nbsp;Studio или Basalt. Для отбора файлов и работы с доской подключать ИИ не нужно.</p>
+      </details>
+      <details>
+        <summary>Куда отправляются изображения? <svg class="ic ic-Plus" aria-hidden="true"><use href="#i-Plus"/></svg></summary>
+        <p>При подключении папки файлы остаются на компьютере. Если запустить генерацию через облачный API, сервис получит превью выбранных изображений и текст запроса. Для локальной обработки запустите модель на своём компьютере в LM&nbsp;Studio или Basalt.</p>
+      </details>
+      <details>
+        <summary>Изменятся ли оригиналы после генерации? <svg class="ic ic-Plus" aria-hidden="true"><use href="#i-Plus"/></svg></summary>
+        <p>Генерация сохраняет результат в проекте. Чтобы встроить метаданные в исходники, выделите нужные работы и нажмите «Записать в файлы». Для передачи данных без изменения исходников выберите CSV.</p>
+      </details>
+      <details>
+        <summary>Можно ли работать с видео, EPS и AI? <svg class="ic ic-Plus" aria-hidden="true"><use href="#i-Plus"/></svg></summary>
+        <p>В текущей альфа-версии эти форматы недоступны. Векторные работы можно открыть в SVG до 16 МБ в кодировке UTF-8 или UTF-16. Для анализа ИИ получает растровое превью.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Stock Media Studio, наверх"><img class="brand-icon" src="assets/stock-media-studio.svg" alt=""><img class="wordmark" src="assets/stock-media-studio-wordmark.svg" alt="Stock Media Studio"></a>
+    <a href="#author">Об авторе</a>
+    <a href="https://t.me/milandsgn" target="_blank" rel="noopener">
+      <svg class="telegram-icon" aria-hidden="true"><use href="#i-Telegram"/></svg>
+      Telegram
+    </a>
+    <a href="https://boosty.to/milandsgn" target="_blank" rel="noopener">
+      <svg class="ic ic-Boosty" aria-hidden="true"><use href="#i-Boosty"/></svg>
+      Boosty
+    </a>
+    <a href="terms.html">Условия использования</a>
+    <a class="back" href="#top" aria-label="Наверх"><svg class="ic ic-ArrowUp" aria-hidden="true"><use href="#i-ArrowUp"/></svg></a>
+  </div>
+</footer>
+<dialog id="screens" aria-labelledby="screen-title">
+  <div class="screen-bar">
+    <strong id="screen-title"></strong>
+    <button id="zoom" aria-label="Увеличить снимок" aria-pressed="false"><svg class="ic ic-ZoomIn" aria-hidden="true"><use href="#i-ZoomIn"/></svg><svg class="ic ic-ZoomOut" aria-hidden="true"><use href="#i-ZoomOut"/></svg></button>
+    <button id="exit" aria-label="Закрыть снимок" autofocus><svg class="ic ic-X" aria-hidden="true"><use href="#i-X"/></svg></button>
+  </div>
+  <div class="screen-body"><img id="capture" alt=""></div>
+</dialog>
+</body>
+</html>
